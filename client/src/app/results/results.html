@@ -5,7 +5,7 @@
   <a routerLink="/">Back to home</a>
 } @else if (results(); as results) {
 
-  <p>Genre: {{ results.genreName }}</p>
+  <p>Songs from: {{ results.sourceName }}</p>
 
   <p class="score">{{ results.score }} points</p>
   
@@ -15,7 +15,7 @@
   </p>
 
   <p>
-    @if (results.accuracy == 100){
+    @if (results.accuracy === 100){
       A perfect score!
     }
   </p>

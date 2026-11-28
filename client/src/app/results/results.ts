@@ -37,7 +37,7 @@ export class Results implements OnInit {
 
     this.starting.set(true);
 
-    this.api.createGame(results.genreId).subscribe({
+    this.api.createGame(results.source).subscribe({
       next: (game) => {
         this.router.navigate(['/play', game.gameId]);
       },

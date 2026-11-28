@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { ApiService, Genre } from '../api.service';
+import { ApiService, GameSource, Genre } from '../api.service';
 
 @Component({
   selector: 'app-home',
@@ -42,15 +42,28 @@ export class Home implements OnInit {
       return;
     }
 
+    this.startGame({ genreId });
+  }
+
+  startPlaylist(link: string) {
+    if (!link.trim()) {
+      this.startError.set('Please paste a Deezer playlist link.');
+      return;
+    }
+
+    this.startGame({ playlistLink: link });
+  }
+
+  private startGame(source: GameSource) {
     this.starting.set(true);
     this.startError.set('');
 
-    this.api.createGame(genreId).subscribe({
+    this.api.createGame(source).subscribe({
       next: (game) => {
         this.router.navigate(['/play', game.gameId]);
       },
-      error: () => {
-        this.startError.set('Could not start a game. Please try again.');
+      error: (err) => {
+        this.startError.set(err.error?.error ?? 'Game couldn\t start.');
         this.starting.set(false);
       },
     });

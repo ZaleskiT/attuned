@@ -52,9 +52,15 @@ export interface SongResult {
   points: number;
 }
 
+// Introduced to determine a genre game or a playlist game
+export interface GameSource {
+  genreId?: number;
+  playlistLink?: string;
+}
+
 export interface GameResults {
-  genreId: number;
-  genreName: string;
+  source: GameSource;
+  sourceName: string;
   totalRounds: number;
   score: number;
   correctCount: number;
@@ -73,8 +79,8 @@ export class ApiService {
     return this.http.get<Genre[]>('/api/genres');
   }
 
-  createGame(genreId: number): Observable<NewGame> {
-    return this.http.post<NewGame>('/api/games', { genreId });
+  createGame(source: GameSource): Observable<NewGame> {
+    return this.http.post<NewGame>('/api/games', source);
   }
 
   getRound(gameId: string): Observable<Round> {
