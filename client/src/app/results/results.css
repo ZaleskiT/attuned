@@ -10,14 +10,14 @@
 }
 
 .correct {
-  color: green;
+  color: var(--cyan);
 }
 
 .wrong,
 .error {
-  color: red;
+  color: var(--pink);
 }
 
 .credit {
-  color: grey;
+  color: var(--text-muted);
 }

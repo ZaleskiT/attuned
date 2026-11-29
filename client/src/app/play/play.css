@@ -1,5 +1,5 @@
 .error {
-  color: red;
+  color: var(--pink);
 }
 
 .choices {
@@ -10,8 +10,8 @@
 }
 
 .selected {
-  background: grey;
-  color: white;
+  background: var(--cyan);
+  color: var(--bg);
 }
 
 .timer {
@@ -33,17 +33,17 @@
 }
 
 .timer .track {
-  stroke: #ddd;
+  stroke: var(--surface);
 }
 
 .timer .progress {
-  stroke: #2a7de1;
+  stroke: var(--cyan);
   stroke-dasharray: 100;
   transition: stroke-dashoffset 0.25s linear, stroke 0.3s;
 }
 
 .timer.countdown .progress {
-  stroke: #e14b2a;
+  stroke: var(--pink);
   transition: stroke-dashoffset 1s linear, stroke 0.3s;
 }
 
