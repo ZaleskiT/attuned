@@ -8,8 +8,29 @@
     <button type="button" (click)="playAudio()">Play song</button>
   }
 
-  @if (countdown() !== null) {
-    <p>The clip is over! Time left to answer: {{ countdown() }}</p>
+  @if (!answered()) {
+    
+    <div class="timer" [class.countdown]="countdown() !== null">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="track" cx="50" cy="50" r="45" pathLength="100" />
+        <circle
+          class="progress"
+          cx="50"
+          cy="50"
+          r="45"
+          
+          pathLength="100"
+          /* https://www.youtube.com/watch?v=C74_04bamJA
+          No need for Math.Pi though, can use the remaining time ratio  */
+          [style.stroke-dashoffset]="100 - timerFraction() * 100"
+        />
+      </svg>
+      <span class="label">{{ timerLabel() }}</span>
+    </div>
+
+    @if (countdown() !== null) {
+      <p class="timer-message">The clip is over! Answer before time runs out.</p>
+    }
   }
 
   <div class="choices">

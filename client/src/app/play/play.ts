@@ -1,8 +1,9 @@
-import { Component, OnDestroy, OnInit, inject, input, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, input, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { ApiService, GuessResult, Round } from '../api.service';
 
 const COUNTDOWN_SECONDS = 10;
+const CLIP_SECONDS = 30;
 
 @Component({
   selector: 'app-play',
@@ -26,9 +27,22 @@ export class Play implements OnInit, OnDestroy {
   protected readonly result = signal<GuessResult | null>(null);
   protected readonly score = signal(0);
   protected readonly countdown = signal<number | null>(null);
+  protected readonly clipTimeLeft = signal(CLIP_SECONDS);
+  protected readonly clipLength = signal(CLIP_SECONDS);
+
+  protected readonly timerFraction = computed(() => {
+    const countdown = this.countdown();
+    if (countdown !== null) {
+      return countdown / COUNTDOWN_SECONDS;
+    }
+    return this.clipTimeLeft() / this.clipLength();
+  });
+
+  protected readonly timerLabel = computed(() => this.countdown() ?? Math.ceil(this.clipTimeLeft()));
 
   ngOnInit() {
     this.audio.addEventListener('ended', () => this.startCountdown());
+    this.audio.addEventListener('timeupdate', () => this.updateClipTime());
     this.loadRound();
   }
 
@@ -44,6 +58,9 @@ export class Play implements OnInit, OnDestroy {
     this.result.set(null);
     this.needsClick.set(false);
     this.stopCountdown();
+    // Initialize the circular timer
+    this.clipTimeLeft.set(CLIP_SECONDS);
+    this.clipLength.set(CLIP_SECONDS);
 
     this.api.getRound(this.id()).subscribe({
       next: (round) => {
@@ -114,6 +131,13 @@ export class Play implements OnInit, OnDestroy {
         this.errorMessage.set('Error going to next round.');
       },
     });
+  }
+
+  private updateClipTime() {
+    const length = Number.isFinite(this.audio.duration) ? this.audio.duration : CLIP_SECONDS;
+    this.clipLength.set(length);
+    // Keep it at least 0
+    this.clipTimeLeft.set(Math.max(0, length - this.audio.currentTime));
   }
 
   private startCountdown() {
