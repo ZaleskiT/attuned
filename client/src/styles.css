@@ -21,6 +21,11 @@ body {
   min-height: 100vh;
   line-height: 1.5;
   color: var(--text);
+  background:
+    radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.25), transparent 40%),
+    radial-gradient(circle at 85% 100%, rgba(236, 72, 153, 0.15), transparent 40%),
+    var(--bg);
+  background-attachment: fixed;
 }
 
 app-root {
