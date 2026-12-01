@@ -1,7 +1,9 @@
 import express from 'express';
+import { fileURLToPath } from 'node:url';
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
+const CLIENT_DIR = fileURLToPath(new URL('../client/dist/client/browser', import.meta.url));
 // Starting with 10, maybe user defined later
 const TOTAL_ROUNDS = 10;
 const MAX_PLAYLIST_TRACKS = 500;
@@ -476,6 +478,16 @@ app.get('/api/games/:id/results', (req, res) => {
     songs,
   });
   
+});
+
+app.use('/api', (req, res) => {
+  res.status(404).json({ error: 'Not found' });
+});
+
+app.use(express.static(CLIENT_DIR));
+
+app.get('/{*splat}', (req, res) => {
+  res.sendFile('index.html', { root: CLIENT_DIR });
 });
 
 app.listen(PORT, () => {
